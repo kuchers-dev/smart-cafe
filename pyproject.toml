@@ -1,0 +1,48 @@
+[project]
+name = "smart-cafe"
+version = "0.1.0.dev1"
+description = "Smart Cafe backend"
+readme = "README.md"
+requires-python = ">=3.13,<3.15"
+
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.34,<1",
+    "pydantic-settings>=2.7,<3",
+]
+
+
+[tool.poetry]
+package-mode = false
+
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=8,<10"
+httpx = ">=0.28,<0.29"
+ruff = ">=0.11,<1"
+mypy = ">=1.15,<3"
+pre-commit = ">=4,<5"
+
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "B",
+    "UP",
+]
+
+
+[tool.mypy]
+strict = true
+files = ["app", "tests"]
+
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
