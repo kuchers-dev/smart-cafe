@@ -8,6 +8,7 @@ from app.core.config import Settings
 from app.menu import models as menu_models  # noqa: F401
 from app.models import Base as Base
 from app.orders import Shift  # noqa: F401
+from app.reservations import Reservation  # noqa: F401
 from app.stock import Inventory  # noqa: F401
 
 
@@ -24,9 +25,7 @@ def migrate(connection: Connection | None = None) -> None:
 
 
 async def online() -> None:
-    engine = create_async_engine(
-        Settings().database_url,
-    )
+    engine = create_async_engine(Settings().database_url)
 
     try:
         async with engine.connect() as connection:
@@ -38,6 +37,5 @@ async def online() -> None:
 
 if context.is_offline_mode():
     migrate()
-
 else:
     asyncio.run(online())
