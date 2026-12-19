@@ -5,6 +5,7 @@ from sqlalchemy import Connection
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from app.core.config import Settings
+from app.kitchen import Preparation  # noqa: F401
 from app.menu import models as menu_models  # noqa: F401
 from app.models import Base as Base
 from app.orders import Shift  # noqa: F401

@@ -13,6 +13,7 @@ from app.core.config import Settings
 from app.core.errors import register_handlers
 from app.core.logging import configure_logging
 from app.db import Resources
+from app.kitchen import router as kitchen_router
 from app.reservations import router as reservations_router
 
 logger = logging.getLogger(__name__)
@@ -21,7 +22,9 @@ logger = logging.getLogger(__name__)
 @asynccontextmanager
 async def lifespan(application: FastAPI) -> AsyncIterator[None]:
     resources = Resources(application.state.settings)
+
     application.state.resources = resources
+
     logger.info("Application started")
 
     try:
@@ -35,6 +38,7 @@ async def lifespan(application: FastAPI) -> AsyncIterator[None]:
 
 def create_app() -> FastAPI:
     settings = Settings()
+
     configure_logging(settings.log_level)
 
     application = FastAPI(
@@ -56,6 +60,7 @@ def create_app() -> FastAPI:
     application.include_router(stock_router)
     application.include_router(orders_router)
     application.include_router(reservations_router)
+    application.include_router(kitchen_router)
 
     return application
 
