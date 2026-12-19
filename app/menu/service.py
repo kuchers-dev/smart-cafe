@@ -12,6 +12,7 @@ from app.menu.models import (
 )
 from app.menu.repository import CATALOG, MenuRepository
 from app.menu.schemas import DishInput, Entry, Kind
+from app.stock import Inventory
 
 
 class MenuService:
@@ -153,6 +154,17 @@ class MenuService:
             )
 
         elif kind == "ingredients":
+            balance = await self.db.get(
+                Inventory,
+                key,
+            )
+
+            if balance and balance.total:
+                raise HTTPException(
+                    status_code=409,
+                    detail="Ingredient has stock",
+                )
+
             query = query.join(Recipe).where(
                 Recipe.ingredient_id == key,
             )
