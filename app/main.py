@@ -17,6 +17,7 @@ from app.db import Resources
 from app.kitchen import router as kitchen_router
 from app.live import router as live_router
 from app.live import worker
+from app.reports import router as reports_router
 from app.reservations import router as reservations_router
 
 logger = logging.getLogger(__name__)
@@ -74,6 +75,7 @@ def create_app() -> FastAPI:
     application.include_router(reservations_router)
     application.include_router(kitchen_router)
     application.include_router(live_router)
+    application.include_router(reports_router)
 
     return application
 
