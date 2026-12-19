@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from app.api.employees import router as employees_router
 from app.api.health import router
 from app.core.config import Settings
 from app.core.errors import register_handlers
@@ -15,7 +16,9 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(application: FastAPI) -> AsyncIterator[None]:
-    resources = Resources(application.state.settings)
+    resources = Resources(
+        application.state.settings,
+    )
 
     application.state.resources = resources
 
@@ -35,11 +38,17 @@ async def lifespan(application: FastAPI) -> AsyncIterator[None]:
 def create_app() -> FastAPI:
     settings = Settings()
 
-    configure_logging(settings.log_level)
+    configure_logging(
+        settings.log_level,
+    )
 
     application = FastAPI(
         title=settings.app_name,
         lifespan=lifespan,
+        swagger_ui_init_oauth={
+            "clientId": "smart-cafe-swagger",
+            "usePkceWithAuthorizationCodeGrant": True,
+        },
     )
 
     application.state.settings = settings
@@ -47,6 +56,7 @@ def create_app() -> FastAPI:
     register_handlers(application)
 
     application.include_router(router)
+    application.include_router(employees_router)
 
     return application
 

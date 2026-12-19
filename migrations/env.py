@@ -5,7 +5,7 @@ from sqlalchemy import Connection
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from app.core.config import Settings
-from app.db import Base
+from app.models import Base as Base
 
 
 def migrate(connection: Connection | None = None) -> None:
