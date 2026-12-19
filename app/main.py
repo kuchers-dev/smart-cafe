@@ -1,6 +1,7 @@
+import asyncio
 import logging
 from collections.abc import AsyncIterator
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 
 from fastapi import FastAPI
 
@@ -14,6 +15,8 @@ from app.core.errors import register_handlers
 from app.core.logging import configure_logging
 from app.db import Resources
 from app.kitchen import router as kitchen_router
+from app.live import router as live_router
+from app.live import worker
 from app.reservations import router as reservations_router
 
 logger = logging.getLogger(__name__)
@@ -27,12 +30,21 @@ async def lifespan(application: FastAPI) -> AsyncIterator[None]:
 
     logger.info("Application started")
 
+    task = asyncio.create_task(worker(resources))
+
     try:
         yield
 
     finally:
+        task.cancel()
+
+        with suppress(asyncio.CancelledError):
+            await task
+
         application.state.resources = None
+
         await resources.close()
+
         logger.info("Application stopped")
 
 
@@ -61,6 +73,7 @@ def create_app() -> FastAPI:
     application.include_router(orders_router)
     application.include_router(reservations_router)
     application.include_router(kitchen_router)
+    application.include_router(live_router)
 
     return application
 
