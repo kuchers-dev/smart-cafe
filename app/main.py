@@ -6,6 +6,7 @@ from fastapi import FastAPI
 
 from app.api.employees import router as employees_router
 from app.api.health import router
+from app.api.menu import router as menu_router
 from app.core.config import Settings
 from app.core.errors import register_handlers
 from app.core.logging import configure_logging
@@ -56,7 +57,10 @@ def create_app() -> FastAPI:
     register_handlers(application)
 
     application.include_router(router)
+
     application.include_router(employees_router)
+
+    application.include_router(menu_router)
 
     return application
 
