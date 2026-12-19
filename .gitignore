@@ -8,6 +8,9 @@
 venv/
 env/
 
+# Poetry
+poetry.toml
+
 # Python
 __pycache__/
 *.py[cod]
@@ -41,3 +44,7 @@ Thumbs.db
 # Logs
 *.log
 logs/
+
+# Local database files
+*.sqlite
+*.sqlite3

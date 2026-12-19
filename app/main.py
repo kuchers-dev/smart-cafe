@@ -8,13 +8,16 @@ from app.api.health import router
 from app.core.config import Settings
 from app.core.errors import register_handlers
 from app.core.logging import configure_logging
+from app.db import Resources
 
 logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
 async def lifespan(application: FastAPI) -> AsyncIterator[None]:
-    application.state.ready = True
+    resources = Resources(application.state.settings)
+
+    application.state.resources = resources
 
     logger.info("Application started")
 
@@ -22,7 +25,9 @@ async def lifespan(application: FastAPI) -> AsyncIterator[None]:
         yield
 
     finally:
-        application.state.ready = False
+        application.state.resources = None
+
+        await resources.close()
 
         logger.info("Application stopped")
 
@@ -36,6 +41,8 @@ def create_app() -> FastAPI:
         title=settings.app_name,
         lifespan=lifespan,
     )
+
+    application.state.settings = settings
 
     register_handlers(application)
 

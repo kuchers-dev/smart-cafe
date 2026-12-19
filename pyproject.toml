@@ -1,27 +1,41 @@
 [project]
 name = "smart-cafe"
-version = "0.1.0.dev1"
-description = "Smart Cafe backend"
-readme = "README.md"
+version = "0.1.0.dev2"
 requires-python = ">=3.13,<3.15"
 
 dependencies = [
     "fastapi>=0.115,<1",
     "uvicorn>=0.34,<1",
     "pydantic-settings>=2.7,<3",
+    "sqlalchemy[asyncio]>=2.0.44,<2.1",
+    "asyncpg>=0.31,<1",
+    "redis>=6,<8",
+    "alembic>=1.16,<2",
 ]
+
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<10",
+    "httpx>=0.28,<0.29",
+    "ruff>=0.11,<1",
+    "mypy>=1.15,<3",
+    "pre-commit>=4,<5",
+    "testcontainers[postgres,redis]>=4.15,<5",
+]
+
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+
+[tool.setuptools.packages.find]
+include = ["app*"]
 
 
 [tool.poetry]
 package-mode = false
-
-
-[tool.poetry.group.dev.dependencies]
-pytest = ">=8,<10"
-httpx = ">=0.28,<0.29"
-ruff = ">=0.11,<1"
-mypy = ">=1.15,<3"
-pre-commit = ">=4,<5"
 
 
 [tool.ruff]

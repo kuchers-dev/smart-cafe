@@ -21,7 +21,13 @@ async def health() -> dict[str, str]:
     },
 )
 async def ready(request: Request) -> dict[str, str]:
-    if not getattr(request.app.state, "ready", False):
+    resources = getattr(
+        request.app.state,
+        "resources",
+        None,
+    )
+
+    if resources is None or not await resources.ready():
         raise HTTPException(
             status_code=503,
             detail="Service not ready",

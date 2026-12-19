@@ -7,7 +7,11 @@ from app.main import create_app
 
 
 class AppTests(unittest.IsolatedAsyncioTestCase):
-    async def test_probes(self) -> None:
+    @patch("app.db.Resources.ready", return_value=True)
+    async def test_probes(
+        self,
+        probe: unittest.mock.AsyncMock,
+    ) -> None:
         app = create_app()
 
         async with AsyncClient(
@@ -44,6 +48,15 @@ class AppTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(
                     ready_response.json(),
                     {"status": "ready"},
+                )
+
+                probe.return_value = False
+
+                unavailable_response = await client.get("/ready")
+
+                self.assertEqual(
+                    unavailable_response.status_code,
+                    503,
                 )
 
             response = await client.get("/ready")
@@ -95,7 +108,9 @@ class AppTests(unittest.IsolatedAsyncioTestCase):
                 422,
             )
 
-            error_response = await client.get("/example?number=1")
+            error_response = await client.get(
+                "/example?number=1",
+            )
 
             self.assertEqual(
                 error_response.status_code,
