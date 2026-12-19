@@ -7,6 +7,7 @@ from sqlalchemy.ext.asyncio import create_async_engine
 from app.core.config import Settings
 from app.menu import models as menu_models  # noqa: F401
 from app.models import Base as Base
+from app.orders import Shift  # noqa: F401
 from app.stock import Inventory  # noqa: F401
 
 
