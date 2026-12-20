@@ -14,6 +14,7 @@ from app.core.config import Settings
 from app.core.errors import register_handlers
 from app.core.logging import configure_logging
 from app.db import Resources
+from app.insights import router as insights_router
 from app.kitchen import router as kitchen_router
 from app.live import router as live_router
 from app.live import worker
@@ -26,40 +27,25 @@ logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
-async def lifespan(
-    application: FastAPI,
-) -> AsyncIterator[None]:
+async def lifespan(application: FastAPI) -> AsyncIterator[None]:
     resources = Resources(application.state.settings)
-
     application.state.resources = resources
-
     logger.info("Application started")
-
-    task = asyncio.create_task(
-        worker(resources)
-    )
-
+    task = asyncio.create_task(worker(resources))
     try:
         yield
-
     finally:
         task.cancel()
-
         with suppress(asyncio.CancelledError):
             await task
-
         application.state.resources = None
-
         await resources.close()
-
         logger.info("Application stopped")
 
 
 def create_app() -> FastAPI:
     settings = Settings()
-
     configure_logging(settings.log_level)
-
     application = FastAPI(
         title=settings.app_name,
         lifespan=lifespan,
@@ -68,13 +54,9 @@ def create_app() -> FastAPI:
             "usePkceWithAuthorizationCodeGrant": True,
         },
     )
-
     application.state.settings = settings
-
     register_handlers(application)
-
     application.add_middleware(Security)
-
     application.include_router(router)
     application.include_router(employees_router)
     application.include_router(menu_router)
@@ -84,8 +66,8 @@ def create_app() -> FastAPI:
     application.include_router(kitchen_router)
     application.include_router(live_router)
     application.include_router(reports_router)
+    application.include_router(insights_router)
     application.include_router(security_router)
-
     return application
 
 
