@@ -89,15 +89,9 @@ class DishInput(Input):
 
     @model_validator(mode="after")
     def unique_links(self) -> Self:
-        ids = [
-            part.ingredient_id
-            for part in self.recipe
-        ]
+        ids = [part.ingredient_id for part in self.recipe]
 
-        if (
-            len(set(ids)) != len(ids)
-            or len(set(self.tag_ids)) != len(self.tag_ids)
-        ):
+        if len(set(ids)) != len(ids) or len(set(self.tag_ids)) != len(self.tag_ids):
             raise ValueError(
                 "Duplicate ingredient or tag",
             )

@@ -129,9 +129,7 @@ class LiveTests(unittest.IsolatedAsyncioTestCase):
 
         self.redis.set.side_effect = RedisError()
 
-        self.assertFalse(
-            await deliver(self.db)
-        )
+        self.assertFalse(await deliver(self.db))
 
         async with self.db.uow() as session:
             job = await session.get(Job, 1)
@@ -144,13 +142,9 @@ class LiveTests(unittest.IsolatedAsyncioTestCase):
 
         self.redis.set.side_effect = None
 
-        self.assertTrue(
-            await deliver(self.db)
-        )
+        self.assertTrue(await deliver(self.db))
 
-        self.assertFalse(
-            await deliver(self.db)
-        )
+        self.assertFalse(await deliver(self.db))
 
     async def test_socket(self) -> None:
         async def connect() -> list[dict[str, object]]:
@@ -183,10 +177,7 @@ class LiveTests(unittest.IsolatedAsyncioTestCase):
 
             await live(ws)
 
-            return [
-                call.args[0]
-                for call in send.await_args_list
-            ]
+            return [call.args[0] for call in send.await_args_list]
 
         with patch(
             "app.live.identity",

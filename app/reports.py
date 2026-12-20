@@ -63,26 +63,22 @@ RANKING = """
 
 SQL = {
     "summary": "SELECT " + TOTALS + " FROM checks",
-
     "daily": """
         SELECT CAST(sold_at AT TIME ZONE 'Europe/Moscow' AS date) AS day,
     """
     + TOTALS
     + " FROM checks GROUP BY 1 ORDER BY 1",
-
     "orders": """
         SELECT status, COUNT(*) AS orders FROM scoped
         WHERE created_at >= :lo AND created_at < :hi
         GROUP BY status ORDER BY status
     """,
-
     "dishes": "SELECT d.id AS dish_id, d.name, "
     + RANKING
     + """
         FROM lines l JOIN dishes d ON d.id = l.dish_id
         GROUP BY d.id, d.name ORDER BY popularity, d.id
     """,
-
     "categories": "SELECT c.id AS category_id, c.name, "
     + RANKING
     + """
@@ -90,14 +86,12 @@ SQL = {
         JOIN categories c ON c.id = d.category_id
         GROUP BY c.id, c.name ORDER BY popularity, c.id
     """,
-
     "waiters": "SELECT e.subject, e.username, "
     + TOTALS
     + """
         FROM checks k JOIN employees e ON e.subject = k.employee_id
         GROUP BY e.subject, e.username ORDER BY revenue DESC, e.subject
     """,
-
     "cancellations": """
         SELECT kind, reason, COUNT(*) AS operations FROM (
             SELECT CASE WHEN response->>'status' = 'cancelled' THEN 'full'
@@ -113,7 +107,6 @@ SQL = {
               )
         ) cancellations GROUP BY kind, reason ORDER BY operations DESC, kind, reason
     """,
-
     "ingredients": """
         SELECT i.id AS ingredient_id, i.name, i.unit,
                ROUND(SUM(-CAST(p.value AS numeric)), 3) AS used
@@ -122,7 +115,6 @@ SQL = {
         WHERE e.action = 'start'
         GROUP BY i.id, i.name, i.unit ORDER BY i.name, i.id
     """,
-
     "preparation": """
         SELECT d.id AS dish_id, d.name, p.station, COUNT(*) AS positions,
                ROUND(AVG(EXTRACT(EPOCH FROM p.ready_at - p.started_at)) / 60, 2)
@@ -181,11 +173,7 @@ async def report(
 
     if format == "json":
         return [
-            {
-                k: str(v) if isinstance(v, Decimal) else v
-                for k, v in row.items()
-            }
-            for row in rows
+            {k: str(v) if isinstance(v, Decimal) else v for k, v in row.items()} for row in rows
         ]
 
     output = StringIO(newline="")
@@ -202,7 +190,5 @@ async def report(
     return Response(
         output.getvalue().encode("utf-8-sig"),
         media_type="text/csv",
-        headers={
-            "Content-Disposition": f'attachment; filename="{filename}"'
-        },
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
     )

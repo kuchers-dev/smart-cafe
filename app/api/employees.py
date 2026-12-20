@@ -96,10 +96,7 @@ async def employees(
             ),
         )
 
-        return [
-            Profile.model_validate(row)
-            for row in rows
-        ]
+        return [Profile.model_validate(row) for row in rows]
 
 
 @router.patch("/{subject}")

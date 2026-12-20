@@ -41,9 +41,7 @@ def upgrade() -> None:
     )
 
     if op.get_context().dialect.name == "postgresql":
-        op.execute(
-            "INSERT INTO menu_epoch VALUES (1, gen_random_uuid()::text)"
-        )
+        op.execute("INSERT INTO menu_epoch VALUES (1, gen_random_uuid()::text)")
 
         op.execute("""
             CREATE FUNCTION cafe_enqueue()

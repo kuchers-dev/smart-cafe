@@ -37,11 +37,7 @@ class MenuService:
                 detail="Unit required only for ingredients",
             )
 
-        row = (
-            model()
-            if key is None
-            else await self.repo.get(model, key)
-        )
+        row = model() if key is None else await self.repo.get(model, key)
 
         if isinstance(row, Ingredient) and data.unit:
             if key is not None and row.unit != data.unit:
@@ -65,11 +61,7 @@ class MenuService:
         data: DishInput,
         key: int | None = None,
     ) -> Dish:
-        dish = (
-            Dish()
-            if key is None
-            else await self.repo.get(Dish, key)
-        )
+        dish = Dish() if key is None else await self.repo.get(Dish, key)
 
         await self.repo.get(
             Category,
@@ -119,11 +111,7 @@ class MenuService:
         dish.price = data.price
         dish.minutes = data.minutes
 
-        dish.photo_url = (
-            str(data.photo_url)
-            if data.photo_url
-            else None
-        )
+        dish.photo_url = str(data.photo_url) if data.photo_url else None
 
         dish.tags = tags
         dish.recipe = parts

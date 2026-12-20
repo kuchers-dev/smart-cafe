@@ -70,10 +70,7 @@ async def balances(
         )
     )
 
-    return [
-        stock(item, row)
-        for item, row in await db.execute(query)
-    ]
+    return [stock(item, row) for item, row in await db.execute(query)]
 
 
 @router.post("/movements", status_code=201)
@@ -116,10 +113,7 @@ async def history(
             Movement.ingredient_id == ingredient_id,
         )
 
-    return [
-        Event.model_validate(event)
-        for event in await db.scalars(query)
-    ]
+    return [Event.model_validate(event) for event in await db.scalars(query)]
 
 
 @router.get("/availability")

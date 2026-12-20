@@ -354,10 +354,7 @@ class Orders(unittest.IsolatedAsyncioTestCase):
             )
 
             self.assertEqual(
-                sorted(
-                    response.status_code
-                    for response in results
-                ),
+                sorted(response.status_code for response in results),
                 [201, 409],
             )
 

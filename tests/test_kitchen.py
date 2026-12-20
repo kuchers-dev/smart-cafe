@@ -62,9 +62,7 @@ class Kitchen(unittest.IsolatedAsyncioTestCase):
             quantity=1,
         )
 
-        self.food, self.drink = [
-            i["id"] for i in r.json()["items"]
-        ]
+        self.food, self.drink = [i["id"] for i in r.json()["items"]]
 
         self.path = f"kitchen/{self.key}/"
 
@@ -260,16 +258,9 @@ class Kitchen(unittest.IsolatedAsyncioTestCase):
 
         self.user.cafe_roles = {"manager"}
 
-        replies = await asyncio.gather(
-            *(
-                self.work(3, self.food, "start")
-                for _ in range(10)
-            )
-        )
+        replies = await asyncio.gather(*(self.work(3, self.food, "start") for _ in range(10)))
 
-        self.assertTrue(
-            all(r.status_code == 200 for r in replies)
-        )
+        self.assertTrue(all(r.status_code == 200 for r in replies))
 
         async with self.f.db.uow() as db:
             self.assertEqual(
@@ -294,8 +285,6 @@ class Kitchen(unittest.IsolatedAsyncioTestCase):
             )
         )
 
-        await self.f.prepare(
-            pg.get_connection_url()
-        )
+        await self.f.prepare(pg.get_connection_url())
 
         await self.race()

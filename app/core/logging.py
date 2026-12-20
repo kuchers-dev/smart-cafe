@@ -48,8 +48,5 @@ def configure_logging(level: str) -> None:
 
     server = logging.getLogger("uvicorn.error")
 
-    if not any(
-        isinstance(f, ServerFilter)
-        for f in server.filters
-    ):
+    if not any(isinstance(f, ServerFilter) for f in server.filters):
         server.addFilter(ServerFilter())

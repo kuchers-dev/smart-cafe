@@ -39,9 +39,7 @@ class Epoch(Base):
 class Job(Base):
     __tablename__ = "notification_jobs"
 
-    event_id: Mapped[int] = mapped_column(
-        ForeignKey("order_events.id"), primary_key=True
-    )
+    event_id: Mapped[int] = mapped_column(ForeignKey("order_events.id"), primary_key=True)
 
     attempts: Mapped[int] = mapped_column(default=0, server_default="0")
 
@@ -61,9 +59,7 @@ async def cached[T](
     if redis is None or TTL <= 0:
         return await load()
 
-    version = await db.scalar(
-        select(Epoch.value).where(Epoch.id == 1)
-    )
+    version = await db.scalar(select(Epoch.value).where(Epoch.id == 1))
 
     if not version:
         return await load()
@@ -139,9 +135,7 @@ async def deliver(db: Resources) -> bool:
             for job in jobs:
                 job.attempts += 1
 
-                job.due = datetime.now(UTC) + timedelta(
-                    seconds=min(60, 2 ** min(job.attempts, 6))
-                )
+                job.due = datetime.now(UTC) + timedelta(seconds=min(60, 2 ** min(job.attempts, 6)))
 
             log.warning(
                 "Redis unavailable, rescheduled %d notifications",
@@ -237,11 +231,7 @@ async def live(ws: WebSocket) -> None:
         return
 
     except HTTPException as exc:
-        await ws.close(
-            4403 if exc.status_code == 403
-            else 4401 if exc.status_code == 401
-            else 1013
-        )
+        await ws.close(4403 if exc.status_code == 403 else 4401 if exc.status_code == 401 else 1013)
 
     except (TimeoutError, KeyError):
         await ws.close(1008)

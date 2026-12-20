@@ -103,9 +103,7 @@ class DishTag(Base):
 class Recipe(Base):
     __tablename__ = "recipes"
 
-    __table_args__ = (
-        CheckConstraint("amount > 0"),
-    )
+    __table_args__ = (CheckConstraint("amount > 0"),)
 
     dish_id: Mapped[int] = mapped_column(
         ForeignKey("dishes.id"),

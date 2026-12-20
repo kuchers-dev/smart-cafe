@@ -25,9 +25,7 @@ class AuthTests(unittest.IsolatedAsyncioTestCase):
 
         db = Resources.__new__(Resources)
 
-        db.engine = create_async_engine(
-            "sqlite+aiosqlite://"
-        )
+        db.engine = create_async_engine("sqlite+aiosqlite://")
 
         db.sessions = async_sessionmaker(
             db.engine,
@@ -36,14 +34,10 @@ class AuthTests(unittest.IsolatedAsyncioTestCase):
 
         self.db = db
 
-        self.addAsyncCleanup(
-            db.engine.dispose
-        )
+        self.addAsyncCleanup(db.engine.dispose)
 
         async with db.engine.begin() as conn:
-            await conn.run_sync(
-                Base.metadata.create_all
-            )
+            await conn.run_sync(Base.metadata.create_all)
 
         app.state.resources = db
 
@@ -52,18 +46,14 @@ class AuthTests(unittest.IsolatedAsyncioTestCase):
             base_url="http://test",
         )
 
-        self.addAsyncCleanup(
-            self.client.aclose
-        )
+        self.addAsyncCleanup(self.client.aclose)
 
         self.key = rsa.generate_private_key(
             public_exponent=65537,
             key_size=2048,
         )
 
-        key = SimpleNamespace(
-            key=self.key.public_key()
-        )
+        key = SimpleNamespace(key=self.key.public_key())
 
         self.enterContext(
             patch(
@@ -185,10 +175,7 @@ class AuthTests(unittest.IsolatedAsyncioTestCase):
             )
 
         async with self.db.uow() as session:
-            events = await session.scalars(
-                select(BlockEvent.blocked)
-                .order_by(BlockEvent.id)
-            )
+            events = await session.scalars(select(BlockEvent.blocked).order_by(BlockEvent.id))
 
             self.assertEqual(
                 list(events),
@@ -254,13 +241,9 @@ class AuthTests(unittest.IsolatedAsyncioTestCase):
             denial.headers["x-request-id"],
         )
 
-        self.assertIsNone(
-            entry["actor"]
-        )
+        self.assertIsNone(entry["actor"])
 
-        denied = (
-            await c.get("/api/audit?status=403")
-        ).json()
+        denied = (await c.get("/api/audit?status=403")).json()
 
         self.assertEqual(
             {i["actor"] for i in denied},
@@ -410,9 +393,7 @@ class AuthTests(unittest.IsolatedAsyncioTestCase):
             name,
         )
 
-        rows = (
-            await c.get("/api/menu/categories")
-        ).json()
+        rows = (await c.get("/api/menu/categories")).json()
 
         self.assertEqual(
             [i["name"] for i in rows],

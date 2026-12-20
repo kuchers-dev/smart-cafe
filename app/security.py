@@ -60,29 +60,18 @@ async def audit(
         "security",
     )
 
-    query = (
-        select(Audit)
-        .order_by(Audit.id.desc())
-        .limit(limit)
-    )
+    query = select(Audit).order_by(Audit.id.desc()).limit(limit)
 
     if status is not None:
-        query = query.where(
-            Audit.status == status
-        )
+        query = query.where(Audit.status == status)
 
     if before_id is not None:
-        query = query.where(
-            Audit.id < before_id
-        )
+        query = query.where(Audit.id < before_id)
 
     db: Resources = request.app.state.resources
 
     async with db.uow() as session:
-        return [
-            Entry.model_validate(row)
-            for row in await session.scalars(query)
-        ]
+        return [Entry.model_validate(row) for row in await session.scalars(query)]
 
 
 async def read_body(
@@ -92,10 +81,7 @@ async def read_body(
     size = Headers(scope=scope).get("content-length")
 
     if size and (
-        len(size) > 12
-        or not size.isascii()
-        or not size.isdecimal()
-        or int(size) > MAX_BODY
+        len(size) > 12 or not size.isascii() or not size.isdecimal() or int(size) > MAX_BODY
     ):
         return None
 
@@ -135,10 +121,7 @@ class Security:
         redis = getattr(db, "redis", None)
 
         if isinstance(redis, Redis):
-            key = (
-                f"smart-cafe:rpm:{minute}:"
-                f"{sha256(ip.encode()).hexdigest()}"
-            )
+            key = f"smart-cafe:rpm:{minute}:{sha256(ip.encode()).hexdigest()}"
 
             try:
                 async with asyncio.timeout(0.25):
@@ -235,9 +218,7 @@ class Security:
             reason: str,
             retry: int = 0,
         ) -> None:
-            headers = {
-                "Retry-After": str(retry)
-            } if retry else {}
+            headers = {"Retry-After": str(retry)} if retry else {}
 
             await JSONResponse(
                 {"error": reason},
@@ -259,10 +240,7 @@ class Security:
                     output,
                 )
 
-            ip = (
-                scope.get("client")
-                or ("unknown", 0)
-            )[0]
+            ip = (scope.get("client") or ("unknown", 0))[0]
 
             now = int(time())
 

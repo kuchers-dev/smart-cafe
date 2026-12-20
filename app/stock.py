@@ -174,11 +174,7 @@ def stock(
     item: Ingredient,
     row: Inventory | None,
 ) -> Stock:
-    total, reserved = (
-        (row.total, row.reserved)
-        if row
-        else (ZERO, ZERO)
-    )
+    total, reserved = (row.total, row.reserved) if row else (ZERO, ZERO)
 
     return Stock(
         ingredient_id=item.id,
@@ -214,10 +210,7 @@ async def change(
         op.ingredient_id,
     )
 
-    if op.amount == 0 or (
-        op.kind != "adjustment"
-        and op.amount < 0
-    ):
+    if op.amount == 0 or (op.kind != "adjustment" and op.amount < 0):
         raise HTTPException(
             status_code=422,
             detail="Invalid amount",
@@ -244,11 +237,7 @@ async def change(
 
         db.add(row)
 
-    delta = (
-        -op.amount
-        if op.kind == "write_off"
-        else op.amount
-    )
+    delta = -op.amount if op.kind == "write_off" else op.amount
 
     if row.total + delta < row.reserved:
         raise HTTPException(
@@ -354,8 +343,4 @@ async def availability(
 
             card.stopped = True
 
-    return [
-        card
-        for card in result.values()
-        if not only_stopped or card.stopped
-    ]
+    return [card for card in result.values() if not only_stopped or card.stopped]

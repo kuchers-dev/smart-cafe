@@ -71,9 +71,7 @@ class Shift(Base):
 class Order(Base):
     __tablename__ = "orders"
 
-    __table_args__ = (
-        CheckConstraint(PLACE),
-    )
+    __table_args__ = (CheckConstraint(PLACE),)
 
     id: Mapped[int] = mapped_column(
         primary_key=True,
@@ -125,10 +123,7 @@ class Order(Base):
     @property
     def total(self) -> Decimal:
         return sum(
-            (
-                item.price * item.quantity
-                for item in self.items
-            ),
+            (item.price * item.quantity for item in self.items),
             Decimal("0.00"),
         )
 
@@ -206,16 +201,9 @@ class Draft(Input):
 
     @model_validator(mode="after")
     def validate_order(self) -> Self:
-        ids = [
-            item.id
-            for item in self.items
-            if item.id is not None
-        ]
+        ids = [item.id for item in self.items if item.id is not None]
 
-        if (
-            (self.kind == "hall") != (self.table_number is not None)
-            or len(ids) != len(set(ids))
-        ):
+        if (self.kind == "hall") != (self.table_number is not None) or len(ids) != len(set(ids)):
             raise ValueError(
                 "Invalid table or duplicate line",
             )
@@ -269,22 +257,13 @@ async def save(
     order: Order,
     data: Draft,
 ) -> OrderView:
-    old = {
-        item.id: item
-        for item in order.items
-    }
+    old = {item.id: item for item in order.items}
 
     repo = MenuRepository(db)
 
     fresh = {}
 
-    for key in sorted(
-        {
-            item.dish_id
-            for item in data.items
-            if item.id is None
-        }
-    ):
+    for key in sorted({item.dish_id for item in data.items if item.id is None}):
         await repo.get(
             Dish,
             key,
@@ -297,10 +276,7 @@ async def save(
 
     for line in data.items:
         if line.id is not None:
-            if (
-                line.id not in old
-                or old[line.id].dish_id != line.dish_id
-            ):
+            if line.id not in old or old[line.id].dish_id != line.dish_id:
                 raise HTTPException(
                     status_code=422,
                     detail="Invalid order item",

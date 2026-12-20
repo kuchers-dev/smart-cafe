@@ -168,9 +168,7 @@ class Reports(unittest.IsolatedAsyncioTestCase):
         )
 
         async with k.f.db.uow() as db:
-            await db.execute(
-                update(Dish).values(price=999)
-            )
+            await db.execute(update(Dish).values(price=999))
 
         for kind in SQL:
             r = await self.get(
@@ -223,10 +221,7 @@ class Reports(unittest.IsolatedAsyncioTestCase):
         )
 
         self.assertEqual(
-            [
-                i["used"]
-                for i in (await self.get("ingredients")).json()
-            ],
+            [i["used"] for i in (await self.get("ingredients")).json()],
             ["7.000", "3.000"],
         )
 
@@ -252,9 +247,7 @@ class Reports(unittest.IsolatedAsyncioTestCase):
             },
         )
 
-        midnight = datetime.fromisoformat(
-            self.params["date_from"]
-        ).replace(tzinfo=MSK)
+        midnight = datetime.fromisoformat(self.params["date_from"]).replace(tzinfo=MSK)
 
         async with k.f.db.uow() as db:
             for key, stamp in [
@@ -287,6 +280,4 @@ class Reports(unittest.IsolatedAsyncioTestCase):
             )
         )
 
-        await self.scenario(
-            pg.get_connection_url()
-        )
+        await self.scenario(pg.get_connection_url())

@@ -35,8 +35,7 @@ class DatabaseTests(unittest.IsolatedAsyncioTestCase):
             settings = Settings(
                 database_url=pg.get_connection_url(),
                 redis_url=(
-                    f"redis://{redis.get_container_host_ip()}:"
-                    f"{redis.get_exposed_port(6379)}"
+                    f"redis://{redis.get_container_host_ip()}:{redis.get_exposed_port(6379)}"
                 ),
             )
 

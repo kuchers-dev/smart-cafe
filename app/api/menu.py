@@ -31,11 +31,7 @@ async def service(request: Request, user: Current) -> AsyncIterator[MenuService]
             yield MenuService(MenuRepository(session))
 
             if request.method != "GET":
-                await session.execute(
-                    update(Epoch)
-                    .where(Epoch.id == 1)
-                    .values(value=uuid4().hex)
-                )
+                await session.execute(update(Epoch).where(Epoch.id == 1).values(value=uuid4().hex))
 
     except IntegrityError as exc:
         raise HTTPException(409, "Menu data conflict") from exc
@@ -143,9 +139,7 @@ async def entries(
 
         query = select(model).where(model.archived.is_(False)).order_by(model.name)
 
-        rows = await menu.db.scalars(
-            query.offset(offset).limit(limit)
-        )
+        rows = await menu.db.scalars(query.offset(offset).limit(limit))
 
         return [Item.model_validate(row) for row in rows]
 

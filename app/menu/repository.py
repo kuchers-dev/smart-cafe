@@ -49,11 +49,7 @@ class MenuRepository:
         *,
         shared: bool = False,
     ) -> T:
-        query = (
-            select(model)
-            .where(model.id == key)
-            .with_for_update(read=shared)
-        )
+        query = select(model).where(model.id == key).with_for_update(read=shared)
 
         row = await self.session.scalar(query)
 
@@ -69,12 +65,8 @@ class MenuRepository:
         self,
         key: int,
     ) -> Dish:
-        query = (
-            CARDS
-            .where(Dish.id == key)
-            .execution_options(
-                populate_existing=True,
-            )
+        query = CARDS.where(Dish.id == key).execution_options(
+            populate_existing=True,
         )
 
         row = await self.session.scalar(query)

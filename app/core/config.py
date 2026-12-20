@@ -20,8 +20,6 @@ class Settings(BaseSettings):
         "CRITICAL",
     ] = "INFO"
 
-    database_url: str = (
-        "postgresql+asyncpg://cafe:cafe_dev@127.0.0.1:5432/cafe"
-    )
+    database_url: str = "postgresql+asyncpg://cafe:cafe_dev@127.0.0.1:5432/cafe"
 
     redis_url: str = "redis://127.0.0.1:6379/0"
