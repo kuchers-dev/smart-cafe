@@ -1,0 +1,417 @@
+/* ==========================================
+   Основной интерфейс меню
+   ========================================== */
+
+.food,
+.food fieldset,
+.foodGrid,
+.foodGrid article {
+  display: grid;
+
+  gap: 14px;
+
+  min-width: 0;
+}
+
+
+/* ==========================================
+   Панель инструментов
+   ========================================== */
+
+.food .tools {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  flex-wrap: wrap;
+}
+
+
+.food .save {
+  background: #08775b;
+
+  color: white;
+
+  justify-content: center;
+}
+
+
+.food .save:hover {
+  background: #075941;
+}
+
+
+.food button:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+}
+
+
+/* ==========================================
+   Поля ввода
+   ========================================== */
+
+.food input:not([type="checkbox"]),
+.food select {
+  border: 1px solid #dce5e1;
+
+  border-radius: 10px;
+
+  padding: 11px;
+
+  font: inherit;
+
+  min-width: 0;
+
+  max-width: 100%;
+
+  color: inherit;
+
+  background: white;
+}
+
+
+.food input:focus,
+.food select:focus {
+  outline: 2px solid #a3d8c2;
+
+  border-color: #08775b;
+}
+
+
+.food input::placeholder {
+  color: #8d9996;
+}
+
+
+.food input[type="checkbox"] {
+  width: 16px;
+
+  height: 16px;
+
+  accent-color: #08775b;
+
+  vertical-align: middle;
+}
+
+
+/* ==========================================
+   Сетка карточек
+   ========================================== */
+
+.foodGrid {
+  grid-template-columns:
+    repeat(
+      auto-fill,
+      minmax(
+        min(270px, 100%),
+        1fr
+      )
+    );
+}
+
+
+.foodGrid article {
+  display: flex;
+
+  flex-direction: column;
+
+  overflow-wrap: anywhere;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.foodGrid article:hover {
+  border-color: #c1d9cd;
+
+  box-shadow:
+    0 8px 20px rgba(20, 70, 50, 0.06);
+}
+
+
+.foodGrid article > .tools:last-child {
+  margin-top: auto;
+}
+
+
+.foodGrid article h2 {
+  font-size: 18px;
+
+  font-weight: 800;
+}
+
+
+.foodGrid article small {
+  font-size: 13px;
+}
+
+
+.foodGrid article .tools > b {
+  font-size: 19px;
+
+  font-weight: 800;
+}
+
+
+/* ==========================================
+   Фотография блюда
+   ========================================== */
+
+.food .photo {
+  position: relative;
+
+  display: grid;
+
+  place-items: center;
+
+  background: #e6f3eb;
+
+  height: 145px;
+
+  border-radius: 12px;
+
+  overflow: hidden;
+}
+
+
+.food .photo svg {
+  width: 38px;
+
+  height: 38px;
+
+  color: #4b856c;
+}
+
+
+.food img {
+  position: absolute;
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+}
+
+
+/* ==========================================
+   Доступность
+   ========================================== */
+
+.food .ready {
+  background: #e5f5ec;
+
+  color: #08775b;
+
+  padding: 5px 10px;
+
+  border-radius: 20px;
+
+  font-size: 12px;
+
+  font-weight: 700;
+}
+
+
+.food span.bad {
+  background: #fff0ed;
+
+  color: #b43e38;
+
+  padding: 5px 10px;
+
+  border-radius: 20px;
+
+  font-size: 12px;
+
+  font-weight: 700;
+}
+
+
+/* ==========================================
+   Состав блюда
+   ========================================== */
+
+.food summary {
+  color: #08775b;
+
+  cursor: pointer;
+
+  font-weight: 650;
+}
+
+
+.food details {
+  padding: 12px;
+
+  background: #f6f9f7;
+
+  border-radius: 10px;
+}
+
+
+.food details p {
+  margin: 10px 0 0;
+
+  font-size: 13px;
+
+  color: #52675e;
+}
+
+
+/* ==========================================
+   Модальное окно
+   ========================================== */
+
+.food dialog {
+  width: min(590px, 96vw);
+
+  max-height: 92dvh;
+
+  border: 0;
+
+  border-radius: 18px;
+
+  color: inherit;
+
+  padding: 22px;
+
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.16);
+}
+
+
+.food dialog::backdrop {
+  background: #102f29aa;
+
+  backdrop-filter: blur(4px);
+}
+
+
+.food fieldset {
+  padding: 0;
+
+  margin: 0;
+
+  border: none;
+
+  grid-template-columns:
+    minmax(0, 1fr);
+}
+
+
+.food label {
+  min-width: 0;
+
+  font-weight: 600;
+
+  overflow-wrap: anywhere;
+}
+
+
+.food label input:not([type="checkbox"]),
+.food label select {
+  display: block;
+
+  width: 100%;
+
+  margin-top: 5px;
+}
+
+
+.food fieldset .tools:first-child {
+  justify-content: space-between;
+}
+
+
+/* ==========================================
+   Рецептура
+   ========================================== */
+
+.food .part {
+  padding: 12px;
+
+  background: #f6f9f7;
+
+  border-radius: 12px;
+}
+
+
+.food .part select {
+  flex: 2;
+}
+
+
+.food .part input {
+  flex: 1;
+}
+
+
+.food .part button {
+  color: #af453b;
+}
+
+
+.food .part button:hover {
+  background: #ffede9;
+}
+
+
+/* ==========================================
+   Ошибки
+   ========================================== */
+
+.food [role="alert"] {
+  padding: 14px;
+
+  border-radius: 12px;
+
+  background: #fff0ed;
+
+  border: 1px solid #f3d0c8;
+
+  color: #a63b30;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   Мобильная версия
+   ========================================== */
+
+@media (max-width: 600px) {
+  .food .part select {
+    flex-basis: 100%;
+  }
+
+  .food dialog {
+    padding: 14px;
+  }
+
+  .food .tools {
+    gap: 6px;
+  }
+
+  .food button {
+    font-size: 13px;
+  }
+
+  .food .photo {
+    height: 170px;
+  }
+
+  .foodGrid {
+    gap: 12px;
+  }
+
+  .foodGrid article {
+    padding: 15px;
+  }
+}

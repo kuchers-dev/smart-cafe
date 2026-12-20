@@ -1,0 +1,390 @@
+/* ==========================================
+   Основной интерфейс KDS
+   ========================================== */
+
+.kds {
+  display: grid;
+
+  gap: 16px;
+
+  min-width: 0;
+}
+
+
+/* ==========================================
+   Панель фильтров
+   ========================================== */
+
+.kFilters,
+.readyBox,
+.kNotice {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  flex-wrap: wrap;
+}
+
+
+.kFilters small {
+  margin-left: auto;
+}
+
+
+.kFilters button {
+  min-height: 44px;
+
+  font-weight: 700;
+}
+
+
+.kFilters [aria-pressed="true"],
+.kds .finish {
+  background: #08775b;
+
+  color: white;
+
+  border-color: transparent;
+}
+
+
+.kFilters [aria-pressed="true"]:hover,
+.kds .finish:hover {
+  background: #075941;
+}
+
+
+/* ==========================================
+   Уведомления о готовности
+   ========================================== */
+
+.kNotice,
+.readyBox {
+  background: #def4e8;
+
+  padding: 14px;
+
+  border-radius: 14px;
+
+  color: #075941;
+}
+
+
+.readyBox {
+  border: 1px solid #b8e3cc;
+}
+
+
+.readyBox svg {
+  color: #08775b;
+
+  width: 23px;
+
+  height: 23px;
+}
+
+
+.readyBox span {
+  background: white;
+
+  padding: 6px 10px;
+
+  border-radius: 9px;
+
+  font-weight: 700;
+
+  font-size: 13px;
+}
+
+
+.kNotice {
+  background: #fff1d9;
+
+  color: #794915;
+
+  border: 1px solid #f1d6a6;
+}
+
+
+.kNotice button {
+  margin-left: auto;
+}
+
+
+/* ==========================================
+   Сетка заказов
+   ========================================== */
+
+.tickets {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      auto-fill,
+      minmax(
+        min(300px, 100%),
+        1fr
+      )
+    );
+
+  gap: 16px;
+
+  align-items: start;
+}
+
+
+/* ==========================================
+   Карточки заказов
+   ========================================== */
+
+.tickets article {
+  border-top: 4px solid #168561;
+
+  overflow-wrap: anywhere;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.tickets article:hover {
+  border-top-color: #075941;
+
+  box-shadow:
+    0 8px 24px rgba(20, 70, 50, 0.08);
+}
+
+
+.tickets article h2 {
+  font-size: 21px;
+
+  font-weight: 800;
+
+  letter-spacing: -0.5px;
+}
+
+
+/* ==========================================
+   Отдельные позиции
+   ========================================== */
+
+.tickets section {
+  border-top: 1px solid #e4ebe8;
+
+  margin-top: 16px;
+
+  padding-top: 16px;
+}
+
+
+.tickets small {
+  font-weight: 750;
+
+  font-size: 12px;
+}
+
+
+.tickets .confirmed {
+  display: inline-flex;
+
+  align-items: center;
+
+  padding: 5px 10px;
+
+  border-radius: 18px;
+
+  background: #e8f0ff;
+
+  color: #376bc3;
+}
+
+
+.tickets .cooking {
+  display: inline-flex;
+
+  align-items: center;
+
+  padding: 5px 10px;
+
+  border-radius: 18px;
+
+  background: #fff0dc;
+
+  color: #ad650e;
+}
+
+
+.tickets h3 {
+  margin: 8px 0 14px;
+
+  font-size: 20px;
+
+  font-weight: 800;
+}
+
+
+/* ==========================================
+   Комментарии
+   ========================================== */
+
+.tickets p {
+  white-space: pre-wrap;
+
+  font-size: 14px;
+
+  line-height: 1.5;
+}
+
+
+.tickets .note {
+  padding: 10px;
+
+  background: #fff2d9;
+
+  border-radius: 9px;
+
+  color: #80501b;
+}
+
+
+/* ==========================================
+   Кнопки приготовления
+   ========================================== */
+
+.tickets button {
+  width: 100%;
+
+  justify-content: center;
+
+  min-height: 50px;
+
+  font-size: 15px;
+
+  font-weight: 750;
+}
+
+
+.tickets .start {
+  background: #e5efff;
+
+  color: #214c94;
+
+  border-color: #cfdef8;
+}
+
+
+.tickets .start:hover {
+  background: #d3e4ff;
+}
+
+
+.tickets .finish {
+  background: #08775b;
+
+  color: #ffffff;
+}
+
+
+.tickets .finish:hover {
+  background: #075941;
+}
+
+
+.tickets button:disabled {
+  opacity: 0.55;
+
+  cursor: wait;
+}
+
+
+/* ==========================================
+   Ошибки
+   ========================================== */
+
+.kds [role="alert"] {
+  background: #fff0ed;
+
+  border: 1px solid #f3d0c8;
+
+  color: #a63b30;
+}
+
+
+/* ==========================================
+   Планшеты
+   ========================================== */
+
+@media (max-width: 900px) {
+  .tickets {
+    grid-template-columns:
+      repeat(
+        auto-fill,
+        minmax(
+          min(260px, 100%),
+          1fr
+        )
+      );
+  }
+
+  .kFilters small {
+    width: 100%;
+
+    margin: 4px 0;
+  }
+}
+
+
+/* ==========================================
+   Смартфоны
+   ========================================== */
+
+@media (max-width: 600px) {
+  .kFilters {
+    gap: 5px;
+  }
+
+  .kFilters button {
+    font-size: 12px;
+
+    padding: 8px;
+
+    min-height: 40px;
+  }
+
+  .kFilters small {
+    margin: 0;
+  }
+
+  .tickets {
+    gap: 12px;
+  }
+
+  .tickets article {
+    padding: 16px;
+  }
+
+  .tickets article h2 {
+    font-size: 19px;
+  }
+
+  .tickets h3 {
+    font-size: 18px;
+  }
+
+  .tickets button {
+    min-height: 48px;
+  }
+
+  .readyBox {
+    padding: 12px;
+
+    gap: 8px;
+  }
+
+  .readyBox span {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,348 @@
+/* ==========================================
+   Основной интерфейс аналитики
+   ========================================== */
+
+.analytics,
+.suggest {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr);
+
+  gap: 14px;
+}
+
+
+/* ==========================================
+   Панель инструментов
+   ========================================== */
+
+.aTools {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  flex-wrap: wrap;
+}
+
+
+.aTools input,
+.aTools select {
+  padding: 10px;
+
+  background: white;
+
+  border: 1px solid #dfe8e4;
+
+  border-radius: 10px;
+
+  font: inherit;
+
+  color: inherit;
+
+  max-width: 100%;
+}
+
+
+.aTools input:focus,
+.aTools select:focus {
+  outline: 2px solid #a3d8c2;
+
+  border-color: #08775b;
+}
+
+
+.aTools label {
+  font-size: 13px;
+
+  font-weight: 650;
+
+  color: #52675e;
+}
+
+
+.aTools button {
+  background: #08775b;
+
+  color: white;
+
+  border-color: #08775b;
+
+  min-height: 42px;
+}
+
+
+.aTools button:hover {
+  background: #075941;
+}
+
+
+.analytics button:disabled,
+.suggest button:disabled {
+  opacity: 0.55;
+
+  cursor: not-allowed;
+}
+
+
+/* ==========================================
+   Заголовки
+   ========================================== */
+
+.analytics h2 {
+  font-size: 19px;
+
+  font-weight: 800;
+
+  letter-spacing: -0.4px;
+}
+
+
+.analytics small {
+  line-height: 1.6;
+
+  font-size: 13px;
+
+  color: #637871;
+}
+
+
+/* ==========================================
+   Карточки аналитики
+   ========================================== */
+
+.analytics .cards article {
+  padding: 22px;
+
+  font-weight: 650;
+
+  color: #52675e;
+}
+
+
+.analytics .cards article:first-child {
+  border-top-color: #168561;
+}
+
+
+.analytics .cards article:nth-child(2) {
+  border-top-color: #7295df;
+}
+
+
+.analytics .cards article:nth-child(3) {
+  border-top-color: #ae83d9;
+}
+
+
+.analytics .cards strong {
+  margin-top: 12px;
+
+  font-size: 28px;
+
+  color: #203730;
+
+  font-weight: 800;
+}
+
+
+/* ==========================================
+   Таблицы отчётов
+   ========================================== */
+
+.analytics table {
+  width: 100%;
+
+  border-collapse: collapse;
+
+  text-align: left;
+}
+
+
+.analytics th {
+  white-space: nowrap;
+
+  background: #f3f8f5;
+
+  color: #52675e;
+
+  font-weight: 750;
+
+  padding: 15px;
+}
+
+
+.analytics td {
+  white-space: normal;
+
+  min-width: 105px;
+
+  overflow-wrap: anywhere;
+
+  max-width: 300px;
+
+  padding: 14px;
+}
+
+
+.analytics td:first-child {
+  font-weight: 650;
+}
+
+
+.analytics tbody tr:hover {
+  background: #f2f8f5;
+}
+
+
+.analytics .scroll {
+  overflow-x: auto;
+
+  border-radius: 10px;
+}
+
+
+/* ==========================================
+   Ошибки
+   ========================================== */
+
+.analytics [role="alert"] {
+  padding: 15px;
+
+  color: #a63b30;
+
+  background: #fff0ed;
+
+  border: 1px solid #f3d0c8;
+
+  border-radius: 12px;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   Рекомендации для официанта
+   ========================================== */
+
+.suggest {
+  margin-top: 10px;
+
+  gap: 8px;
+}
+
+
+.suggest button {
+  white-space: normal;
+
+  text-align: left;
+
+  background: #e6f4ec;
+
+  color: #075941;
+
+  border: 1px solid #cce5d8;
+
+  font-size: 13px;
+
+  font-weight: 650;
+
+  padding: 10px 12px;
+
+  border-radius: 10px;
+}
+
+
+.suggest button:hover {
+  background: #d3ebdd;
+
+  border-color: #9dcdb8;
+}
+
+
+.suggest > button:first-child {
+  justify-content: center;
+
+  color: #644291;
+
+  background: #f1eafa;
+
+  border-color: #ded0f2;
+}
+
+
+.suggest > button:first-child:hover {
+  background: #e7daf6;
+}
+
+
+.suggest b {
+  font-size: 13px;
+
+  color: #354d43;
+
+  margin-top: 5px;
+}
+
+
+.suggest small {
+  font-size: 12px;
+
+  color: #75817e;
+}
+
+
+/* ==========================================
+   Мобильная версия
+   ========================================== */
+
+@media (max-width: 700px) {
+  .analytics {
+    gap: 12px;
+  }
+
+  .aTools {
+    gap: 8px;
+  }
+
+  .aTools select {
+    max-width: 100%;
+  }
+
+  .aTools label {
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+  }
+
+  .aTools input {
+    padding: 8px;
+
+    max-width: 150px;
+  }
+
+  .aTools button {
+    justify-content: center;
+  }
+
+  .analytics td,
+  .analytics th {
+    padding: 10px;
+
+    font-size: 13px;
+  }
+
+  .analytics .cards article {
+    padding: 14px;
+
+    font-size: 12px;
+  }
+
+  .analytics .cards strong {
+    font-size: 21px;
+  }
+}

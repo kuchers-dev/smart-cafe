@@ -1,0 +1,349 @@
+/* ==========================================
+   Страница заказов
+   ========================================== */
+
+.orders {
+  display: grid;
+
+  gap: 16px;
+
+  min-width: 0;
+}
+
+
+/* ==========================================
+   Панель действий
+   ========================================== */
+
+.orders .actions {
+  display: flex;
+
+  gap: 10px;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+}
+
+
+.orders .actions > :first-child {
+  margin-right: auto;
+}
+
+
+.orders fieldset {
+  margin: 14px 0 0;
+
+  padding: 0;
+
+  border: 0;
+
+  min-width: 0;
+}
+
+
+/* ==========================================
+   Кнопки
+   ========================================== */
+
+.orders .green {
+  background: #08775b;
+
+  color: white;
+
+  border: 0;
+}
+
+
+.orders .green:hover {
+  background: #075941;
+}
+
+
+.orders button:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+}
+
+
+.orders button.bad:hover {
+  background: #ffedeb;
+
+  border-color: #efc3c0;
+}
+
+
+/* ==========================================
+   Модальное окно
+   ========================================== */
+
+.orders dialog {
+  width: min(980px, 96vw);
+
+  max-height: 92dvh;
+
+  border: 0;
+
+  border-radius: 20px;
+
+  padding: 22px;
+
+  color: inherit;
+
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.16);
+}
+
+
+.orders dialog::backdrop {
+  background: #102f29aa;
+
+  backdrop-filter: blur(4px);
+}
+
+
+.orders dialog .actions {
+  margin-bottom: 14px;
+}
+
+
+/* ==========================================
+   Поля ввода
+   ========================================== */
+
+.orders input {
+  font: inherit;
+
+  padding: 11px;
+
+  border: 1px solid #dce5e1;
+
+  border-radius: 10px;
+
+  min-width: 0;
+
+  max-width: 100%;
+
+  color: inherit;
+
+  background: white;
+}
+
+
+.orders input:focus {
+  outline: 2px solid #a3d8c2;
+
+  border-color: #08775b;
+}
+
+
+.orders input::placeholder {
+  color: #8d9996;
+}
+
+
+/* ==========================================
+   Двухколоночное расположение
+   ========================================== */
+
+.orders .columns {
+  display: grid;
+
+  grid-template-columns: 1.2fr 1fr;
+
+  gap: 20px;
+}
+
+
+.orders section {
+  min-width: 0;
+}
+
+
+/* ==========================================
+   Каталог блюд
+   ========================================== */
+
+.orders .picker {
+  overflow: auto;
+
+  max-height: 48vh;
+
+  padding-right: 4px;
+}
+
+
+.orders .picker button {
+  width: 100%;
+
+  margin-bottom: 6px;
+
+  justify-content: space-between;
+
+  text-align: left;
+
+  padding: 15px;
+
+  border-radius: 12px;
+}
+
+
+.orders .picker button:hover:not(:disabled) {
+  background: #ecf8f2;
+
+  border-color: #9dcdb8;
+}
+
+
+.orders .picker b {
+  white-space: nowrap;
+
+  color: #08775b;
+}
+
+
+.orders .picker small {
+  margin-top: 5px;
+
+  font-size: 12px;
+}
+
+
+.orders .picker button:disabled {
+  background: #f3f5f4;
+
+  color: #899590;
+}
+
+
+/* ==========================================
+   Корзина
+   ========================================== */
+
+.orders .basket {
+  padding: 12px 0;
+
+  border-bottom: 1px solid #dde7e1;
+}
+
+
+.orders .basket .actions,
+.orders strong {
+  margin: 10px 0;
+}
+
+
+.orders .basket input[type="number"] {
+  width: 85px;
+}
+
+
+.orders .basket > input {
+  width: 100%;
+}
+
+
+.orders .columns section:last-child {
+  background: #f7faf8;
+
+  border: 1px solid #e1ebe5;
+
+  padding: 18px;
+
+  border-radius: 16px;
+}
+
+
+.orders .columns section:last-child .green {
+  width: 100%;
+
+  justify-content: center;
+
+  margin-top: 16px;
+
+  min-height: 46px;
+}
+
+
+/* ==========================================
+   Позиции заказа
+   ========================================== */
+
+.orders .line {
+  flex-wrap: wrap;
+}
+
+
+.orders .line small {
+  margin-top: 4px;
+}
+
+
+.orders article {
+  transition:
+    border-color 0.2s ease;
+}
+
+
+.orders article:hover {
+  border-color: #c4d9ce;
+}
+
+
+/* ==========================================
+   Ошибки
+   ========================================== */
+
+.orders [role="alert"] {
+  padding: 14px;
+
+  border-radius: 12px;
+
+  background: #fff0ed;
+
+  border: 1px solid #f3d0c8;
+
+  color: #a63b30;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   Мобильная версия
+   ========================================== */
+
+@media (max-width: 720px) {
+  .orders .columns {
+    grid-template-columns: 100%;
+  }
+
+  .orders .picker {
+    max-height: 28vh;
+  }
+
+  .orders dialog {
+    padding: 14px;
+  }
+
+  .orders .actions {
+    gap: 8px;
+  }
+
+  .orders .actions input {
+    max-width: 100%;
+  }
+
+  .orders .columns section:last-child {
+    padding: 14px;
+  }
+
+  .orders .picker button {
+    padding: 12px;
+  }
+
+  .orders .line {
+    gap: 10px;
+  }
+}

@@ -1,0 +1,340 @@
+/* ==========================================
+   Основной интерфейс склада
+   ========================================== */
+
+.warehouse,
+.warehouse fieldset {
+  display: grid;
+
+  min-width: 0;
+
+  gap: 16px;
+
+  grid-template-columns: minmax(0, 1fr);
+}
+
+
+/* ==========================================
+   Панель инструментов
+   ========================================== */
+
+.whTools {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  flex-wrap: wrap;
+}
+
+
+.whTools [aria-pressed="true"],
+.whSave {
+  background: #08775b;
+
+  color: white;
+
+  border-color: #08775b;
+}
+
+
+.whTools [aria-pressed="true"]:hover,
+.whSave:hover {
+  background: #075941;
+
+  color: white;
+}
+
+
+/* ==========================================
+   Поля ввода
+   ========================================== */
+
+.warehouse input,
+.warehouse select {
+  padding: 10px;
+
+  font: inherit;
+
+  color: inherit;
+
+  max-width: 100%;
+
+  min-width: 0;
+
+  border: 1px solid #dce5e1;
+
+  border-radius: 10px;
+
+  background: white;
+}
+
+
+.warehouse input:focus,
+.warehouse select:focus {
+  outline: 2px solid #a3d8c2;
+
+  border-color: #08775b;
+}
+
+
+.warehouse input::placeholder {
+  color: #8d9996;
+}
+
+
+.warehouse input[type="search"] {
+  width: 280px;
+}
+
+
+.warehouse input[type="file"] {
+  width: 100%;
+
+  padding: 18px;
+
+  border: 2px dashed #b5d3c4;
+
+  background: #f6faf8;
+
+  cursor: pointer;
+}
+
+
+.warehouse input[type="file"]::file-selector-button {
+  padding: 10px 16px;
+
+  margin-right: 12px;
+
+  border: none;
+
+  border-radius: 9px;
+
+  background: #08775b;
+
+  color: white;
+
+  font: inherit;
+
+  cursor: pointer;
+}
+
+
+/* ==========================================
+   Модальное окно
+   ========================================== */
+
+.warehouse dialog {
+  width: min(450px, 94vw);
+
+  max-height: 92dvh;
+
+  border: 0;
+
+  border-radius: 18px;
+
+  padding: 24px;
+
+  color: inherit;
+
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.16);
+}
+
+
+.warehouse dialog::backdrop {
+  background: #102f29aa;
+
+  backdrop-filter: blur(4px);
+}
+
+
+.warehouse fieldset {
+  margin: 0;
+
+  padding: 0;
+
+  border: 0;
+}
+
+
+.warehouse label {
+  font-weight: 650;
+}
+
+
+.warehouse label input {
+  display: block;
+
+  width: 100%;
+
+  margin-top: 7px;
+}
+
+
+.warehouse dialog h2 {
+  font-size: 21px;
+
+  font-weight: 800;
+}
+
+
+.warehouse dialog small {
+  font-size: 14px;
+}
+
+
+/* ==========================================
+   Кнопки
+   ========================================== */
+
+.warehouse button:disabled {
+  opacity: 0.55;
+
+  cursor: wait;
+}
+
+
+.warehouse dialog .whTools button {
+  flex: 1;
+
+  justify-content: center;
+
+  min-height: 44px;
+}
+
+
+/* ==========================================
+   Таблицы складских операций
+   ========================================== */
+
+.warehouse td {
+  max-width: 300px;
+
+  white-space: normal;
+
+  overflow-wrap: anywhere;
+
+  min-width: 100px;
+}
+
+
+.warehouse td:first-child {
+  font-weight: 650;
+}
+
+
+.warehouse td button {
+  white-space: nowrap;
+}
+
+
+.warehouse tbody tr:hover {
+  background: #f1f8f4;
+}
+
+
+.warehouse .ready {
+  color: #08775b;
+
+  font-weight: 750;
+}
+
+
+.warehouse .bad {
+  color: #b43e38;
+
+  font-weight: 750;
+}
+
+
+/* ==========================================
+   Уведомления
+   ========================================== */
+
+.warehouse [role="status"] {
+  background: #e2f5ee;
+
+  border: 1px solid #b9e2d0;
+
+  color: #126549;
+
+  padding: 15px;
+
+  border-radius: 12px;
+}
+
+
+.warehouse [role="alert"] {
+  color: #a04032;
+
+  background: #fff0ed;
+
+  border: 1px solid #f3d0c8;
+
+  padding: 15px;
+
+  border-radius: 12px;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   Карточки статистики
+   ========================================== */
+
+.warehouse .cards article {
+  font-size: 14px;
+
+  font-weight: 650;
+}
+
+
+.warehouse .cards article:first-child {
+  border-top-color: #168561;
+}
+
+
+.warehouse .cards article:nth-child(2) {
+  border-top-color: #db9951;
+}
+
+
+.warehouse .cards article:nth-child(3) {
+  border-top-color: #d66767;
+}
+
+
+/* ==========================================
+   Мобильная версия
+   ========================================== */
+
+@media (max-width: 600px) {
+  .whTools button {
+    font-size: 12px;
+
+    padding: 8px;
+  }
+
+  .warehouse td {
+    padding: 9px;
+  }
+
+  .warehouse input[type="search"] {
+    width: 100%;
+  }
+
+  .warehouse dialog {
+    padding: 16px;
+  }
+
+  .warehouse .cards article {
+    font-size: 12px;
+  }
+
+  .warehouse .cards strong {
+    font-size: 22px;
+  }
+}

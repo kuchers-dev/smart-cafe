@@ -1,0 +1,598 @@
+/* ==========================================
+   Общие настройки
+   ========================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+
+body {
+  margin: 0;
+
+  background: #f4f7f6;
+
+  color: #203730;
+
+  font: 14px "Manrope Variable", sans-serif;
+}
+
+
+button,
+select {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 11px 14px;
+
+  border: 1px solid #dfe8e4;
+
+  background: white;
+
+  border-radius: 11px;
+
+  color: inherit;
+
+  cursor: pointer;
+
+  font: inherit;
+
+  font-weight: 650;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+
+button:hover {
+  background: #e2f2eb;
+}
+
+
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #92d3b6;
+
+  outline-offset: 3px;
+}
+
+
+svg {
+  width: 20px;
+  height: 20px;
+
+  flex-shrink: 0;
+}
+
+
+/* ==========================================
+   Боковая панель
+   ========================================== */
+
+aside {
+  position: fixed;
+
+  inset: 0 auto 0 0;
+
+  width: 235px;
+
+  background: #103d33;
+
+  color: white;
+
+  padding: 28px 18px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 6px;
+
+  overflow: auto;
+
+  z-index: 2;
+}
+
+
+aside button {
+  background: transparent;
+
+  border: 0;
+
+  color: #d0e5de;
+
+  text-align: left;
+}
+
+
+aside button:hover,
+.active {
+  background: #226552;
+
+  color: white;
+}
+
+
+/* ==========================================
+   Логотип
+   ========================================== */
+
+.brand,
+header,
+.line {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+}
+
+
+.brand {
+  font-size: 21px;
+
+  font-weight: 800;
+
+  margin: 0 10px 32px;
+
+  letter-spacing: -0.5px;
+}
+
+
+.brand > svg {
+  width: 30px;
+
+  height: 30px;
+
+  color: #ffd299;
+}
+
+
+small {
+  display: block;
+
+  color: #637871;
+}
+
+
+aside small {
+  color: #a1c5b9;
+
+  font-size: 11px;
+
+  margin: 6px 12px 12px;
+}
+
+
+/* ==========================================
+   Профиль сотрудника
+   ========================================== */
+
+footer {
+  margin-top: auto;
+
+  padding: 20px 10px 0;
+
+  border-top: 1px solid #ffffff26;
+
+  overflow-wrap: anywhere;
+}
+
+
+footer small {
+  margin: 6px 0 12px;
+}
+
+
+footer button {
+  width: 100%;
+}
+
+
+/* ==========================================
+   Основная рабочая область
+   ========================================== */
+
+main {
+  margin-left: 235px;
+
+  padding: 30px;
+
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr);
+
+  gap: 20px;
+}
+
+
+header {
+  padding-bottom: 20px;
+
+  border-bottom: 1px solid #dde6e1;
+}
+
+
+h1 {
+  margin: 0 auto 0 0;
+
+  font-size: 27px;
+
+  letter-spacing: -0.7px;
+}
+
+
+h2 {
+  font-size: 17px;
+
+  margin: 0;
+
+  font-weight: 750;
+}
+
+
+p {
+  line-height: 1.6;
+}
+
+
+/* ==========================================
+   Карточки
+   ========================================== */
+
+article {
+  min-width: 0;
+
+  background: white;
+
+  border: 1px solid #e1e9e5;
+
+  border-radius: 17px;
+
+  padding: 22px;
+
+  box-shadow:
+    0 4px 15px #153d3305;
+}
+
+
+.cards,
+.split {
+  display: grid;
+
+  gap: 16px;
+
+  grid-template-columns:
+    repeat(
+      auto-fit,
+      minmax(
+        min(185px, 100%),
+        1fr
+      )
+    );
+}
+
+
+.cards article {
+  border-top: 4px solid #159873;
+}
+
+
+.cards article:nth-child(2) {
+  border-color: #7295df;
+}
+
+
+.cards article:nth-child(3) {
+  border-color: #ecae65;
+}
+
+
+.cards article:nth-child(4) {
+  border-color: #bf91d7;
+}
+
+
+.cards article small {
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+
+strong {
+  display: block;
+
+  margin-top: 12px;
+
+  font-size: 25px;
+
+  font-weight: 800;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   Аналитика и график
+   ========================================== */
+
+.split {
+  grid-template-columns:
+    minmax(0, 1.6fr)
+    minmax(270px, 1fr);
+}
+
+
+.line {
+  justify-content: space-between;
+
+  padding: 15px 0;
+
+  border-bottom: 1px solid #edf2ef;
+}
+
+
+.line:last-child {
+  border-bottom: none;
+}
+
+
+.line b {
+  white-space: nowrap;
+}
+
+
+.bars {
+  display: flex;
+
+  height: 170px;
+
+  gap: 1%;
+
+  align-items: end;
+
+  margin: 22px 0 32px;
+
+  background:
+    repeating-linear-gradient(
+      #edf2ef 0 1px,
+      transparent 1px 25%
+    );
+}
+
+
+.bars div {
+  position: relative;
+
+  flex: 1;
+
+  height: 100%;
+
+  display: flex;
+
+  align-items: end;
+
+  justify-content: center;
+
+  min-width: 0;
+}
+
+
+.bars i {
+  width: 85%;
+
+  max-width: 45px;
+
+  background: #138460;
+
+  border-radius: 6px 6px 0 0;
+
+  transition:
+    background 0.2s ease,
+    height 0.25s ease;
+}
+
+
+.bars i:hover {
+  background: #edb46e;
+}
+
+
+.bars small {
+  position: absolute;
+
+  top: 104%;
+
+  font-size: 10px;
+}
+
+
+/* ==========================================
+   Таблицы
+   ========================================== */
+
+.scroll {
+  overflow: auto;
+}
+
+
+table {
+  width: 100%;
+
+  border-collapse: collapse;
+
+  text-align: left;
+
+  white-space: nowrap;
+}
+
+
+th,
+td {
+  padding: 14px;
+
+  border-bottom: 1px solid #edf2ef;
+}
+
+
+th {
+  background: #f5f8f6;
+
+  color: #657771;
+
+  font-size: 13px;
+
+  font-weight: 700;
+}
+
+
+tbody tr {
+  transition: background 0.15s ease;
+}
+
+
+tbody tr:hover {
+  background: #f5faf7;
+}
+
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* ==========================================
+   Статусы
+   ========================================== */
+
+.ready {
+  color: #08775b;
+}
+
+
+.cooking {
+  color: #a45a08;
+}
+
+
+.confirmed {
+  color: #376bc3;
+}
+
+
+.completed {
+  color: #637871;
+}
+
+
+.draft {
+  color: #8052ba;
+}
+
+
+.bad,
+.cancelled {
+  color: #b43e38;
+}
+
+
+/* ==========================================
+   Мобильная навигация
+   ========================================== */
+
+.mobile {
+  display: none;
+}
+
+
+/* ==========================================
+   Планшеты
+   ========================================== */
+
+@media (max-width: 980px) {
+  aside {
+    display: none;
+  }
+
+  aside.open,
+  .mobile {
+    display: flex;
+  }
+
+  .shade {
+    position: fixed;
+
+    inset: 0;
+
+    background: #00191077;
+
+    z-index: 1;
+  }
+
+  main {
+    margin: 0;
+
+    padding: 16px;
+  }
+}
+
+
+/* ==========================================
+   Смартфоны
+   ========================================== */
+
+@media (max-width: 700px) {
+  .split {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .cards {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+  }
+
+  article {
+    padding: 14px;
+  }
+
+  main {
+    gap: 14px;
+
+    padding: 10px;
+  }
+
+  header {
+    gap: 5px;
+
+    flex-wrap: wrap;
+  }
+
+  h1,
+  strong {
+    font-size: 19px;
+  }
+
+  button,
+  select {
+    padding: 9px;
+  }
+
+  th,
+  td {
+    padding: 11px;
+
+    font-size: 13px;
+  }
+
+  .cards article small {
+    font-size: 12px;
+  }
+}

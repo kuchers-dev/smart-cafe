@@ -1,0 +1,418 @@
+/* ==========================================
+   Основной интерфейс
+   ========================================== */
+
+.access {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr);
+
+  gap: 12px;
+}
+
+
+/* ==========================================
+   Панель инструментов
+   ========================================== */
+
+.accessTools,
+.accessRow {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  flex-wrap: wrap;
+}
+
+
+.accessRow {
+  justify-content: space-between;
+}
+
+
+/* ==========================================
+   Карточки сотрудников
+   ========================================== */
+
+.access article {
+  padding: 16px;
+
+  overflow-wrap: anywhere;
+}
+
+
+.accessRow {
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.accessRow:hover {
+  border-color: #b9d6c9;
+
+  box-shadow:
+    0 6px 18px rgba(20, 70, 50, 0.05);
+}
+
+
+.accessRow > div {
+  min-width: 0;
+
+  flex: 1;
+}
+
+
+.accessRow > div > b {
+  font-size: 16px;
+
+  font-weight: 800;
+}
+
+
+.accessRow small {
+  margin-top: 5px;
+
+  font-size: 12px;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   Состояния доступа
+   ========================================== */
+
+.accessRow .ready {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  background: #e5f5ec;
+
+  color: #08775b;
+
+  padding: 6px 12px;
+
+  border-radius: 20px;
+
+  font-size: 12px;
+
+  white-space: nowrap;
+}
+
+
+.accessRow .ready::before {
+  content: "";
+
+  width: 7px;
+
+  height: 7px;
+
+  background: #13a773;
+
+  border-radius: 50%;
+}
+
+
+.accessRow .bad {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  background: #fff0ed;
+
+  color: #b43e38;
+
+  padding: 6px 12px;
+
+  border-radius: 20px;
+
+  font-size: 12px;
+
+  white-space: nowrap;
+}
+
+
+.accessRow .bad::before {
+  content: "";
+
+  width: 7px;
+
+  height: 7px;
+
+  background: #d65b50;
+
+  border-radius: 50%;
+}
+
+
+/* ==========================================
+   Статистика
+   ========================================== */
+
+.access .cards article {
+  font-size: 14px;
+
+  font-weight: 650;
+
+  padding: 20px;
+}
+
+
+.access .cards article:first-child {
+  border-top-color: #7295df;
+}
+
+
+.access .cards article:nth-child(2) {
+  border-top-color: #168561;
+}
+
+
+.access .cards article:nth-child(3) {
+  border-top-color: #d66767;
+}
+
+
+/* ==========================================
+   Поля ввода
+   ========================================== */
+
+.access input,
+.access select {
+  max-width: 100%;
+
+  min-width: 0;
+
+  padding: 11px;
+
+  border: 1px solid #dfe8e4;
+
+  border-radius: 10px;
+
+  font: inherit;
+
+  background: white;
+
+  color: inherit;
+}
+
+
+.access input[type="search"] {
+  width: min(100%, 440px);
+}
+
+
+.access input:focus,
+.access select:focus {
+  outline: 2px solid #a3d8c2;
+
+  border-color: #08775b;
+}
+
+
+.access input::placeholder {
+  color: #8d9996;
+}
+
+
+/* ==========================================
+   Журнал аудита
+   ========================================== */
+
+.access summary {
+  cursor: pointer;
+
+  line-height: 1.7;
+
+  font-weight: 650;
+
+  overflow-wrap: anywhere;
+}
+
+
+.access summary b {
+  margin-right: 8px;
+
+  padding: 5px 10px;
+
+  border-radius: 8px;
+
+  font-size: 13px;
+}
+
+
+.access summary .ready {
+  background: #e5f5ec;
+
+  color: #08775b;
+}
+
+
+.access summary .bad {
+  background: #fff0ed;
+
+  color: #b43e38;
+}
+
+
+.access details[open] summary {
+  padding-bottom: 12px;
+
+  border-bottom: 1px solid #e6ede9;
+
+  margin-bottom: 12px;
+}
+
+
+.access details p {
+  margin: 10px 0;
+
+  color: #52675e;
+
+  font-size: 13px;
+}
+
+
+.access code {
+  display: inline;
+
+  padding: 4px 7px;
+
+  background: #f0f4f2;
+
+  border-radius: 6px;
+
+  color: #274c40;
+
+  font-family:
+    Consolas,
+    monospace;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   Кнопки
+   ========================================== */
+
+.access button:disabled {
+  opacity: 0.5;
+
+  cursor: wait;
+}
+
+
+.accessTools button[type="submit"],
+.accessTools button:not([type]) {
+  background: #08775b;
+
+  color: white;
+
+  border-color: #08775b;
+}
+
+
+.accessTools button[type="submit"]:hover,
+.accessTools button:not([type]):hover {
+  background: #075941;
+}
+
+
+.access > button {
+  justify-content: center;
+
+  min-height: 46px;
+}
+
+
+/* ==========================================
+   Уведомления
+   ========================================== */
+
+.access [role="status"] {
+  padding: 14px;
+
+  background: #def4e8;
+
+  color: #075941;
+
+  border: 1px solid #b8e3cc;
+
+  border-radius: 10px;
+}
+
+
+.access [role="alert"] {
+  padding: 14px;
+
+  background: #fff0ed;
+
+  color: #a63b30;
+
+  border: 1px solid #f3d0c8;
+
+  border-radius: 10px;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   Планшеты и смартфоны
+   ========================================== */
+
+@media (max-width: 700px) {
+  .accessRow {
+    align-items: flex-start;
+
+    gap: 12px;
+  }
+
+  .accessRow > div {
+    flex-basis: 100%;
+  }
+
+  .accessTools {
+    gap: 8px;
+  }
+
+  .accessTools input {
+    width: 100%;
+  }
+
+  .accessRow button {
+    font-size: 13px;
+  }
+
+  .access article {
+    padding: 14px;
+  }
+
+  .access summary {
+    font-size: 13px;
+  }
+
+  .access .cards article {
+    padding: 14px;
+
+    font-size: 12px;
+  }
+
+  .access .cards strong {
+    font-size: 22px;
+  }
+
+  .access code {
+    font-size: 11px;
+  }
+}
