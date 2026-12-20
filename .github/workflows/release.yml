@@ -1,0 +1,159 @@
+name: Smart Cafe
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    strategy:
+      matrix:
+        python: ["3.13", "3.14"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install dependencies
+        run: python -m pip install ".[dev]" pytest-cov
+
+      - name: Check code quality
+        run: ruff check . && ruff format --check . && mypy
+
+      - name: Run tests
+        run: python -m pytest --cov=app --cov-report=term-missing --cov-report=xml --cov-fail-under=70
+        env:
+          RUN_DB_TESTS: "1"
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-${{ matrix.python }}
+          path: coverage.xml
+
+  image:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Build Docker image
+        run: docker build --pull -t cafe:ci .
+
+      - name: Verify HTTPS, migrations and restore
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mkdir -p tls backups
+
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=localhost \
+            -addext subjectAltName=DNS:localhost -keyout tls/privkey.pem -out tls/fullchain.pem
+
+          export CAFE_IMAGE=cafe:ci
+          export KC_HOST=login.example.org
+          export HTTPS_PORT=8443
+
+          export PG_ADMIN_PASSWORD=$(openssl rand -hex 24)
+          export APP_PASSWORD=$(openssl rand -hex 24)
+
+          export COMPOSE_FILE=compose.prod.yaml
+
+          trap 'docker compose down -v' EXIT
+
+          docker compose up -d --wait --wait-timeout 150
+
+          curl --retry 6 --retry-connrefused --cacert tls/fullchain.pem -fsS https://localhost:8443/ready
+
+          docker compose exec -T api python -m alembic check
+
+          docker compose exec -T api tesseract --list-langs | grep -x rus
+
+          dump=$(docker compose exec -T postgres sh /db.sh backup)
+
+          docker compose exec -T postgres sh /db.sh restore "$dump"
+
+      - name: Audit Python packages
+        run: |
+          docker run --rm cafe:ci python -m pip list --format=freeze | grep -vi '^smart-cafe==' > runtime.txt
+          pipx run pip-audit -r runtime.txt --no-deps --disable-pip
+
+      - name: Scan release image
+        run: |
+          docker save cafe:ci -o cafe.tar
+
+          docker run --rm -v "$PWD/cafe.tar:/cafe.tar:ro" ghcr.io/aquasecurity/trivy:0.70.0 \
+            image --input /cafe.tar --scanners vuln --ignore-unfixed --severity HIGH,CRITICAL --exit-code 1
+
+      - name: Upload checked Docker image
+        uses: actions/upload-artifact@v7
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master'
+        with:
+          name: checked-image
+          path: cafe.tar
+          retention-days: 1
+
+  publish:
+    needs: image
+
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master'
+
+    runs-on: ubuntu-latest
+
+    environment: production
+
+    permissions:
+      contents: write
+      packages: write
+
+    steps:
+      - name: Download checked Docker image
+        uses: actions/download-artifact@v8
+        with:
+          name: checked-image
+
+      - name: Publish Docker image and GitHub release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          docker load -i cafe.tar
+
+          version=$(docker run --rm cafe:ci python -c 'from importlib.metadata import version;print(version("smart-cafe"))')
+
+          [[ "$version" == 1.0.0 ]]
+
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$version" >/dev/null 2>&1; then
+            exit 1
+          fi
+
+          image="ghcr.io/${GITHUB_REPOSITORY,,}:$version"
+
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+
+          docker tag cafe:ci "$image"
+
+          docker push "$image"
+
+          digest=$(docker inspect --format '{{index .RepoDigests 0}}' "$image")
+
+          gh release create "v$version" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Smart Cafe $version" --notes "CAFE_IMAGE=$digest"

@@ -1,0 +1,5 @@
+\getenv secret APP_PASSWORD
+
+CREATE ROLE cafe LOGIN PASSWORD :'secret';
+
+ALTER DATABASE cafe OWNER TO cafe;

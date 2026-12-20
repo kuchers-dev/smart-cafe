@@ -48,6 +48,7 @@ def create_app() -> FastAPI:
     configure_logging(settings.log_level)
     application = FastAPI(
         title=settings.app_name,
+        version="1.0.0",
         lifespan=lifespan,
         swagger_ui_init_oauth={
             "clientId": "smart-cafe-swagger",
