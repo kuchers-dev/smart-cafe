@@ -1,50 +1,19 @@
-# Environment variables
 .env
 .env.*
 !.env.example
-
-# Virtual environments
 .venv/
-venv/
-env/
-
-# Poetry
-poetry.toml
-
-# Python
 __pycache__/
 *.py[cod]
-*$py.class
-
-# Distribution
-build/
-dist/
-*.egg-info/
-.eggs/
-
-# Testing
 .pytest_cache/
-.coverage
-.coverage.*
-htmlcov/
-coverage.xml
-
-# Linters
 .mypy_cache/
 .ruff_cache/
-
-# IDE
+.coverage
+htmlcov/
 .idea/
 .vscode/
-
-# Operating systems
 .DS_Store
-Thumbs.db
-
-# Logs
-*.log
-logs/
-
-# Local database files
-*.sqlite
-*.sqlite3
+poetry.toml
+*.egg-info/
+build/
+dist/
+loadtest/results/

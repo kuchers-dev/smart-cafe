@@ -1,0 +1,91 @@
+name: smart-cafe-load
+
+x-client: &client
+  image: locustio/locust:2.37.10
+  working_dir: /mnt/locust
+  volumes:
+    - ./loadtest:/mnt/locust:ro
+    - ./loadtest/results:/results
+  depends_on:
+    bench:
+      condition: service_healthy
+
+services:
+  benchdb:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: cafe_load
+      POSTGRES_USER: bench
+      POSTGRES_PASSWORD: bench_local
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bench -d cafe_load"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  benchcache:
+    image: redis:7-alpine
+    tmpfs: [/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  bench:
+    build: .
+    volumes:
+      - ./loadtest:/service/loadtest:ro
+    environment:
+      CAFE_DATABASE_URL: postgresql+asyncpg://bench:bench_local@benchdb:5432/cafe_load
+      CAFE_REDIS_URL: redis://benchcache:6379/15
+      CAFE_JWKS_URL: http://127.0.0.1:5812/_bench/keys
+      CAFE_MENU_TTL: "${LOAD_TTL:-60}"
+      CAFE_RPM: "${LOAD_RPM:-12000}"
+    depends_on:
+      benchdb:
+        condition: service_healthy
+      benchcache:
+        condition: service_healthy
+    command: ["sh", "-c", "python -m alembic upgrade head && exec python -m loadtest.stand"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5812/ready', timeout=4)"]
+      interval: 3s
+      timeout: 6s
+      retries: 30
+
+  locust:
+    networks: [default, ui]
+    <<: *client
+    ports: ["127.0.0.1:8089:8089"]
+    command: ["-f", "locustfile.py", "--class-picker", "--stop-timeout", "20"]
+
+  report:
+    <<: *client
+    profiles: [batch]
+    command:
+      - -f
+      - locustfile.py
+      - --headless
+      - -u
+      - "${LOAD_USERS:-10}"
+      - -r
+      - "2"
+      - -t
+      - "${LOAD_TIME:-60s}"
+      - --stop-timeout
+      - "20"
+      - --csv=/results/cafe
+      - --csv-full-history
+      - --html=/results/cafe.html
+
+  race:
+    <<: *client
+    profiles: [batch]
+    entrypoint: ["python", "race.py"]
+
+networks:
+  default:
+    internal: true
+  ui: {}
