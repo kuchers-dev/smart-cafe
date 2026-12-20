@@ -1,0 +1,10 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: monitor/Dockerfile
+    volumes: ["./monitor:/service/monitor:ro"]
+    networks:
+      default:
+        aliases: [observed]
+    command: ["sh", "-c", "python -m alembic upgrade head && exec python -m monitor.run api"]

@@ -1,0 +1,26 @@
+services:
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    networks: [default, telemetry]
+    ports: ["127.0.0.1:9090:9090"]
+    volumes: ["./monitor/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+
+  jaeger:
+    image: cr.jaegertracing.io/jaegertracing/jaeger:2.11.0
+    networks: [default, telemetry]
+    ports: ["127.0.0.1:16686:16686"]
+
+  grafana:
+    image: grafana/grafana:12.3.1
+    networks: [telemetry]
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?Set GRAFANA_PASSWORD}
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    volumes:
+      - ./monitor/sources.yaml:/etc/grafana/provisioning/datasources/cafe.yaml:ro
+      - ./monitor/provider.yaml:/etc/grafana/provisioning/dashboards/cafe.yaml:ro
+      - ./monitor/cafe.json:/etc/cafe/cafe.json:ro
+
+networks:
+  telemetry: {}

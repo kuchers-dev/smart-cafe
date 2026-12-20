@@ -1,0 +1,7 @@
+apiVersion: 1
+
+providers:
+  - name: Smart Cafe
+    type: file
+    options:
+      path: /etc/cafe

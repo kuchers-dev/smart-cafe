@@ -1,6 +1,6 @@
 # Smart Cafe
 
-Асинхронный API кафе на FastAPI. Версия 0.1.0.dev12. Ветка dev.
+Асинхронный API кафе на FastAPI. Версия 0.1.0.dev13. Ветка dev.
 Один этап включает реализацию, тесты и документацию.
 
 ## Windows
@@ -296,6 +296,42 @@ race подтверждает одновременно 100 заказов на 1
 Ожидаются 10 успехов, 90 отказов по нехватке и нулевой резерв после очистки.
 При остановке стенда временные данные исчезают, файлы отчётов остаются.
 
+## Мониторинг
+
+В PowerShell из корня проекта задайте пароль Grafana и выберите один стенд.
+Оба используют одни и те же локальные порты. Для смены стенда выполните
+docker compose @stack down до изменения переменной stack.
+
+```powershell
+$env:GRAFANA_PASSWORD = [guid]::NewGuid().ToString("N")
+$stack = "-f","compose.load.yaml","-f","monitor/bench.yaml","-f","monitor/stack.yaml"
+docker compose @stack up --build -d --wait
+docker compose @stack exec bench python -m monitor.check
+docker compose @stack run --rm report
+```
+
+Для основного API используйте другой набор файлов.
+
+```powershell
+$stack = "-f","compose.yaml","-f","compose.override.yaml","-f","monitor/api.yaml","-f","monitor/stack.yaml"
+docker compose @stack up --build -d --wait
+Invoke-WebRequest -UseBasicParsing http://localhost:8000/ready | Select-Object -ExpandProperty Headers
+docker compose @stack logs --tail 20 api
+```
+
+Grafana доступна на http://localhost:3000/d/smart-cafe/ под admin.
+Пароль первого запуска хранится в $env:GRAFANA_PASSWORD. Сохраните его
+до закрытия PowerShell. Prometheus доступен на http://localhost:9090/targets,
+Jaeger на http://localhost:16686. Вставьте X-Trace-ID в поиск Jaeger.
+X-Request-ID связывает HTTP-лог с аудитом /api/. Первые графики rate
+появляются после нескольких опросов. Метрики обновляются каждые 5 секунд.
+
+При включённом мониторинге каждый HTTP-запрос, кроме /_bench/, создаёт
+серверный span. Тело запроса, строка поиска и токены не записываются.
+Время HTTP включает аудит. SELECT 1 и PING измеряют доступность и задержку
+PostgreSQL и Redis со стороны приложения. Метрики на 9101 доступны внутри
+Docker. Используйте один процесс API. Трассировки Jaeger хранятся в памяти.
+
 ## Миграции
 
 - 0001 — начало истории.
@@ -321,7 +357,7 @@ race подтверждает одновременно 100 заказов на 1
 9. Фоновые задачи, кеш и WebSocket.
 10. Выручка, расход, отмены и CSV.
 11. Аудит, лимиты и тесты защиты от SQL-инъекций, IDOR и массового присваивания.
-12. Нагрузочные тесты и конкурентное резервирование — текущий этап.
-13. Метрики, логи и трассировка.
+12. Нагрузочные тесты и конкурентное резервирование.
+13. Метрики, логи и трассировка — текущий этап.
 14. Рекомендации, замены, прогноз спроса, аномалии и OCR.
 15. CI/CD и выпуск.
