@@ -7,7 +7,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
 
     strategy:
@@ -44,7 +44,7 @@ jobs:
 
   image:
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
 
     steps:
@@ -91,7 +91,16 @@ jobs:
 
       - name: Audit Python packages
         run: |
-          docker run --rm cafe:ci python -m pip list --format=freeze | grep -vi '^smart-cafe==' > runtime.txt
+          docker run --rm -i cafe:ci python - > runtime.txt <<'PY'
+          from importlib.metadata import distributions
+
+          for dist in distributions():
+              if dist.name.lower().replace("_", "-") != "smart-cafe":
+                  print(f"{dist.name}=={dist.version}")
+          PY
+
+          test -s runtime.txt
+
           pipx run pip-audit -r runtime.txt --no-deps --disable-pip
 
       - name: Scan release image
@@ -114,7 +123,7 @@ jobs:
 
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master'
 
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     environment: production
 
