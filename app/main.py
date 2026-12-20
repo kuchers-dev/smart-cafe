@@ -19,19 +19,25 @@ from app.live import router as live_router
 from app.live import worker
 from app.reports import router as reports_router
 from app.reservations import router as reservations_router
+from app.security import Security
+from app.security import router as security_router
 
 logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
-async def lifespan(application: FastAPI) -> AsyncIterator[None]:
+async def lifespan(
+    application: FastAPI,
+) -> AsyncIterator[None]:
     resources = Resources(application.state.settings)
 
     application.state.resources = resources
 
     logger.info("Application started")
 
-    task = asyncio.create_task(worker(resources))
+    task = asyncio.create_task(
+        worker(resources)
+    )
 
     try:
         yield
@@ -67,6 +73,8 @@ def create_app() -> FastAPI:
 
     register_handlers(application)
 
+    application.add_middleware(Security)
+
     application.include_router(router)
     application.include_router(employees_router)
     application.include_router(menu_router)
@@ -76,6 +84,7 @@ def create_app() -> FastAPI:
     application.include_router(kitchen_router)
     application.include_router(live_router)
     application.include_router(reports_router)
+    application.include_router(security_router)
 
     return application
 

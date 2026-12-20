@@ -1,6 +1,6 @@
 [project]
 name = "smart-cafe"
-version = "0.1.0.dev10"
+version = "0.1.0.dev11"
 requires-python = ">=3.13,<3.15"
 dependencies = [
     "fastapi>=0.115,<1", "uvicorn>=0.34,<1", "pydantic-settings>=2.7,<3",

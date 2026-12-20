@@ -1,12 +1,15 @@
 import asyncio
 import os
+from contextvars import ContextVar
 from typing import Annotated
 
 import jwt
 from fastapi import Depends, HTTPException
 from fastapi.security import OAuth2AuthorizationCodeBearer
 from jwt.exceptions import PyJWKClientConnectionError
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel
+
+actor = ContextVar[str | None]("actor", default=None)
 
 ISSUER = "http://localhost:8080/realms/smart-cafe"
 
@@ -27,10 +30,7 @@ oauth = OAuth2AuthorizationCodeBearer(
 )
 
 keys = jwt.PyJWKClient(
-    os.getenv(
-        "CAFE_JWKS_URL",
-        OIDC + "/certs",
-    ),
+    os.getenv("CAFE_JWKS_URL", OIDC + "/certs"),
     timeout=3,
 )
 
@@ -45,6 +45,12 @@ async def identity(
     token: Annotated[str, Depends(oauth)],
 ) -> Identity:
     try:
+        if (
+            len(token) > 8192
+            or jwt.get_unverified_header(token).get("alg") != "RS256"
+        ):
+            raise jwt.InvalidTokenError()
+
         key = await asyncio.to_thread(
             keys.get_signing_key_from_jwt,
             token,
@@ -61,7 +67,7 @@ async def identity(
                     "exp",
                     "iat",
                     "sub",
-                ],
+                ]
             },
         )
 
@@ -75,25 +81,32 @@ async def identity(
 
     except PyJWKClientConnectionError as exc:
         raise HTTPException(
-            status_code=503,
-            detail="Keycloak unavailable",
+            503,
+            "Keycloak unavailable",
         ) from exc
 
-    except (jwt.PyJWTError, ValidationError) as exc:
+    except (
+        jwt.PyJWTError,
+        TypeError,
+        ValueError,
+        OverflowError,
+    ) as exc:
         raise HTTPException(
-            status_code=401,
-            detail="Invalid token",
+            401,
+            "Invalid token",
             headers={
                 "WWW-Authenticate": "Bearer",
             },
         ) from exc
 
+    actor.set(user.sub)
+
     user.cafe_roles.intersection_update(ROLES)
 
     if not user.cafe_roles:
         raise HTTPException(
-            status_code=403,
-            detail="Employee role required",
+            403,
+            "Employee role required",
         )
 
     return user
